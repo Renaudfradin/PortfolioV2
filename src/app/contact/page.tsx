@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import PageContent from "@/components/Content/PageContent";
+import { getPageBlock } from "@/lib/blocks";
 import "./contact.css";
 
 export const metadata: Metadata = {
@@ -15,31 +17,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const block = await getPageBlock("travaillons-ensemble");
+
   return (
     <div className="contactCard">
-      <h1 className="contactTitle">Travaillons ensemble&nbsp;!</h1>
-      <p>
-        Passionné par la création, je suis ouvert à tous types de projets —
-        grands ou petits, chaque défi est une opportunité d&apos;innover.
-      </p>
-      <p>
-        Disponible en freelance, je serais ravi de collaborer avec vous ou de
-        répondre à vos questions. Contactez-moi par mail à{" "}
-        <a href="mailto:renaudfradin@gmail.com" className="contactLink">
-          renaudfradin@gmail.com
-        </a>{" "}
-        ou retrouvez-moi sur{" "}
-        <a
-          href="https://www.linkedin.com/in/Renaudfradin/"
-          className="contactLink"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {" "}
-          LinkedIn
-        </a>
-      </p>
+      <h1 className="contactTitle">
+        {block?.title ?? "Travaillons ensemble !"}
+      </h1>
+      <PageContent blocks={block?.content ?? []} />
     </div>
   );
 }

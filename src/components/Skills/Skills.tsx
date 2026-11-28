@@ -1,46 +1,72 @@
+import PageContent from "@/components/Content/PageContent";
 import StackData from "@/data/Stack.json";
 import { Experience } from "@/types";
 import "./skills.css";
 import { callApi } from "@/lib/api";
+import { getPageBlock } from "@/lib/blocks";
+
+const frenchDate = new Intl.DateTimeFormat("fr-FR", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+function formatDateFr(value: string | null | undefined): string {
+  if (!value) return "";
+
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+  if (!match) return value;
+
+  const date = new Date(
+    Number(match[1]),
+    Number(match[2]) - 1,
+    Number(match[3]),
+  );
+  if (Number.isNaN(date.getTime())) return value;
+
+  return frenchDate.format(date);
+}
+
+function experiencesFromResponse(data: unknown): Experience[] {
+  const list = Array.isArray(data)
+    ? data
+    : data &&
+        typeof data === "object" &&
+        "data" in data &&
+        Array.isArray(data.data)
+      ? data.data
+      : [];
+
+  return [...(list as Experience[])].sort(
+    (a, b) =>
+      (a.position ?? Number.MAX_SAFE_INTEGER) -
+      (b.position ?? Number.MAX_SAFE_INTEGER),
+  );
+}
+
+async function loadExperiences(): Promise<Experience[]> {
+  try {
+    const data = await callApi<unknown>("/api/experiences");
+    return experiencesFromResponse(data);
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
 
 export default async function SkillsComponent() {
-  let experiences: Experience[] = [];
-
-  try {
-    const data = await callApi<Experience[] | Record<string, unknown>>(
-      "/api/experiences",
-    );
-    if (Array.isArray(data)) {
-      experiences = data;
-    } else if (data && typeof data === "object") {
-      const arrayField = Object.values(data).find(Array.isArray);
-      if (arrayField) {
-        experiences = arrayField as Experience[];
-      }
-    }
-  } catch (e) {
-    console.error(e);
-  }
+  const [experiences, block] = await Promise.all([
+    loadExperiences(),
+    getPageBlock("competences-parcours"),
+  ]);
 
   return (
     <div className="SkillsStackJob">
       <div className="exprerience">
-        <h2 className="titleExprerience">Compétences &amp; Parcours</h2>
-        <p>
-          Développeur passionné, je me spécialise dans le back-end et
-          l&apos;écosystème Laravel, tout en gardant un œil sur les dernières
-          tendances du web.
-        </p>
-        <p>
-          J&apos;aime créer des solutions performantes et sur-mesure avec
-          Laravel, React.js et Node.js, en alliant technique et créativité.
-        </p>
-        <p>
-          Curieux d&apos;en découvrir davantage ? Retrouvez mon parcours complet
-          sur <a href="https://www.linkedin.com/in/Renaudfradin/">LinkedIn</a>{" "}
-          ou explorez mes projets sur{" "}
-          <a href="https://github.com/Renaudfradin">GitHub</a>.
-        </p>
+        <h2 className="titleExprerience">
+          {block?.title ?? "Compétences & Parcours"}
+        </h2>
+        <PageContent blocks={block?.content ?? []} />
         <div className="stackWrap">
           {StackData.Stack.map((stack, index) => (
             <div key={index}>
@@ -57,12 +83,10 @@ export default async function SkillsComponent() {
               <h5 className="tileJob">{experience.title}</h5>
               <p>{experience.company}</p>
               <p>
-                {experience.start_date} / {experience.end_date}
+                {formatDateFr(experience.start_date)} /{" "}
+                {formatDateFr(experience.end_date)}
               </p>
-              <p>
-                {experience.type.charAt(0).toUpperCase() +
-                  experience.type.slice(1)}
-              </p>
+              <p>{experience.type.toLocaleUpperCase("fr-FR")}</p>
             </div>
           ))}
         </div>

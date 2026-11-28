@@ -287,6 +287,16 @@
   }
 }
 
+@media screen and (min-width: 771px) {
+  .worksWrapper {
+    width: calc(100% - 70px);
+    margin-left: 70px;
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
+  }
+}
+
 /* Carousel styles */
 .carousel-container {
   position: relative;

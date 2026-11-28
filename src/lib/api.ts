@@ -38,6 +38,7 @@ export async function callApi<T>(
     timeout = PERFORMANCE_CONFIG.TIMEOUTS.DEFAULT,
     enableRetry = true,
     enablePerformanceLog = true,
+    cache,
     ...rest
   } = options;
 
@@ -57,12 +58,14 @@ export async function callApi<T>(
         ...(headers || {}),
       },
       // Ajout du cache pour les requêtes GET
-      ...(method === "GET" && {
-        next: {
-          revalidate: 300, // Cache pendant 5 minutes
-          tags: [endpoint], // Tag pour invalidation sélective
-        },
-      }),
+      ...(method === "GET" &&
+        cache !== "no-store" && {
+          next: {
+            revalidate: 300, // Cache pendant 5 minutes
+            tags: [endpoint], // Tag pour invalidation sélective
+          },
+        }),
+      ...(cache ? { cache } : {}),
       ...rest,
     };
 

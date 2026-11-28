@@ -13,7 +13,8 @@
   color: var(--primary-color);
 }
 
-.contactLink {
+.contactLink,
+.contactCard a {
   color: var(--primary-color);
 }
 
