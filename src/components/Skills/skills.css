@@ -3,6 +3,7 @@
   align-items: center;
   justify-content: flex-end;
   height: 100vh;
+  overflow: hidden;
   color: var(--text-color);
 }
 
@@ -23,6 +24,10 @@
   display: flex;
   flex-direction: column;
   width: 45%;
+  align-self: stretch;
+  min-height: 0;
+  overflow-y: auto;
+  padding-block: 32px;
 }
 
 .stackWrap {
@@ -60,7 +65,7 @@
 }
 
 .tileJob {
-  margin-top: 0%;
+  margin: 0 0 8px;
   font-size: 20px;
 }
 
@@ -76,6 +81,7 @@
 @media screen and (max-width: 770px) {
   .SkillsStackJob {
     height: auto;
+    overflow: visible;
     flex-direction: column;
   }
 
@@ -91,6 +97,10 @@
 
   .StackJob {
     width: 90%;
+    align-self: auto;
+    min-height: auto;
+    overflow: visible;
+    padding-block: 0;
   }
 
   .stackWrap {
@@ -109,6 +119,14 @@
 @media screen and (max-width: 1200px) and (min-width: 771px) {
   .SkillsStackJob {
     height: auto;
+    overflow: visible;
+  }
+
+  .StackJob {
+    align-self: auto;
+    min-height: auto;
+    overflow: visible;
+    padding-block: 0;
   }
 
   .jobWrapper {

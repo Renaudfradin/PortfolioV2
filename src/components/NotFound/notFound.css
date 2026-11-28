@@ -1,299 +1,462 @@
-.gif {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-content: center;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  color: var(--text-color);
-  font-family: var(--font-notfound);
+.nf {
+  --neon-pink: #ff2a6d;
+  --neon-cyan: #08fdd8;
+  --neon-violet: #7b2cff;
   position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-left: 70px;
+  width: calc(100% - 70px);
   overflow: hidden;
-  background: var(--bg-notfound);
-  animation: bgGlitch 5s infinite;
+  background: #070014;
+  color: #fff;
 }
 
-.gif > * {
-  position: relative;
+.nfSky {
+  position: absolute;
+  inset: 0 0 38% 0;
+  background: linear-gradient(
+    180deg,
+    #050010 0%,
+    #120326 28%,
+    #3a0a4e 56%,
+    #c4185a 78%,
+    #ff7a3c 92%,
+    #ffd27a 100%
+  );
+}
+
+.nfStars,
+.nfStarsFar {
+  position: absolute;
+  inset: 0 0 42% 0;
+  pointer-events: none;
+}
+
+.nfStars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 6% 18%, #fff 55%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 14% 42%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 22% 12%, #fff 55%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 31% 28%, #ffe6ff 55%, transparent 60%),
+    radial-gradient(1px 1px at 38% 8%, #fff 55%, transparent 60%),
+    radial-gradient(2px 2px at 47% 22%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 54% 36%, #fff 55%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 63% 14%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 71% 30%, #fff 55%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 79% 10%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 86% 24%, #fff 55%, transparent 60%),
+    radial-gradient(2px 2px at 93% 16%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 11% 58%, #fff 55%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 27% 64%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 58% 52%, #fff 55%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 82% 48%, #fff 55%, transparent 60%);
+  animation: nfTwinkle 5.5s ease-in-out infinite;
+}
+
+.nfStarsFar {
+  background-image:
+    radial-gradient(1px 1px at 4% 30%, #c9b6ff 55%, transparent 60%),
+    radial-gradient(1px 1px at 18% 8%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 26% 48%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 41% 16%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 49% 44%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 66% 6%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 74% 40%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 88% 34%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 96% 46%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 34% 70%, #fff 55%, transparent 60%),
+    radial-gradient(1px 1px at 69% 62%, #fff 55%, transparent 60%);
+  opacity: 0.7;
+  animation: nfTwinkle 7s ease-in-out infinite reverse;
+}
+
+.nfSun {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  z-index: 1;
+  width: min(420px, 72vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -46%);
+  border-radius: 50%;
+  background:
+    linear-gradient(#1a0630, #1a0630) center 18% / 100% 2px no-repeat,
+    linear-gradient(#1a0630, #1a0630) center 28% / 100% 3px no-repeat,
+    linear-gradient(#1a0630, #1a0630) center 38% / 100% 4px no-repeat,
+    linear-gradient(#1a0630, #1a0630) center 49% / 100% 6px no-repeat,
+    linear-gradient(#1a0630, #1a0630) center 61% / 100% 9px no-repeat,
+    linear-gradient(#1a0630, #1a0630) center 74% / 100% 12px no-repeat,
+    linear-gradient(#1a0630, #1a0630) center 88% / 100% 16px no-repeat,
+    linear-gradient(
+      180deg,
+      #fff6c8 0%,
+      #ffd15a 18%,
+      #ff8a3d 40%,
+      #ff3d6e 68%,
+      #b026ff 100%
+    );
+  box-shadow:
+    0 0 40px rgba(255, 160, 60, 0.75),
+    0 0 90px rgba(255, 42, 109, 0.45),
+    0 0 160px rgba(123, 44, 255, 0.35);
+}
+
+.nfMountains {
+  position: absolute;
+  left: 0;
+  top: 46%;
   z-index: 2;
+  width: 100%;
+  height: 22%;
+  display: block;
 }
 
-@keyframes bgGlitch {
-  0%,
-  100% {
-    background: var(--bg-notfound);
-  }
-  2% {
-    background: #0d0a10;
-  }
-  4% {
-    background: #0a100d;
-  }
-  6% {
-    background: var(--bg-notfound);
-  }
-  50% {
-    background: var(--bg-notfound);
-  }
-  52% {
-    background: #100a0d;
-    box-shadow: inset 0 0 80px rgba(255, 0, 255, 0.05);
-  }
-  54% {
-    background: #0a0d10;
-    box-shadow: inset 0 0 80px rgba(0, 255, 255, 0.05);
-  }
-  56% {
-    background: var(--bg-notfound);
-    box-shadow: none;
-  }
+.nfFloor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 58%;
+  bottom: 0;
+  z-index: 2;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1a0630 0%, #070014 28%, #050010 100%);
 }
 
-@keyframes scanlines {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(4px);
-  }
+.nfFloor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--neon-cyan),
+    #fff,
+    var(--neon-pink),
+    var(--neon-cyan),
+    transparent
+  );
+  box-shadow:
+    0 0 12px var(--neon-cyan),
+    0 0 28px var(--neon-pink);
 }
 
-@keyframes noiseShift {
-  0% {
-    background-position: 0 0;
-  }
-  25% {
-    background-position: 3px -2px;
-  }
-  50% {
-    background-position: -2px 3px;
-  }
-  75% {
-    background-position: 1px -1px;
-  }
-  100% {
-    background-position: 0 0;
-  }
+.nfFloor::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 90px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 42, 109, 0.28),
+    transparent
+  );
+  pointer-events: none;
 }
 
-.glitchWrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  margin-bottom: 20px;
+.nfGrid {
+  position: absolute;
+  top: -10%;
+  left: -60%;
+  width: 220%;
+  height: 220%;
+  background-image:
+    linear-gradient(to right, rgba(255, 42, 109, 0.7) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 253, 216, 0.45) 1px, transparent 1px);
+  background-size: 72px 72px;
+  transform: perspective(480px) rotateX(68deg);
+  transform-origin: center top;
+  animation: nfDrive 1.8s linear infinite;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 12%,
+    #000 72%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 12%,
+    #000 72%,
+    transparent 100%
+  );
 }
 
-.digit {
-  font-size: clamp(100px, 25vw, 200px);
-  font-weight: 900;
-  color: var(--primary-color);
+.nfContent {
   position: relative;
+  z-index: 4;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(72px, 13vh, 150px) 24px 40px;
+  text-align: center;
+}
+
+.nfKicker {
+  margin: 0 0 12px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(0.72rem, 1.6vw, 0.95rem);
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 12px rgba(8, 253, 216, 0.75);
+}
+
+.nfKicker::after {
+  content: " ▍";
+  letter-spacing: 0;
+  animation: nfCaret 1s steps(1) infinite;
+}
+
+.nfCode {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(6.2rem, 18vw, 12.5rem);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: 0.04em;
+}
+
+.nfCode span {
   display: inline-block;
-  animation: glitch 2.5s infinite;
-  text-shadow:
-    2px 0 var(--glitch-magenta),
-    -2px 0 var(--glitch-cyan);
+  background: linear-gradient(
+    185deg,
+    #ffffff 0%,
+    #ffe4f6 18%,
+    #ff4d8d 48%,
+    #08fdd8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px rgba(255, 42, 109, 0.85))
+    drop-shadow(0 0 28px rgba(8, 253, 216, 0.4))
+    drop-shadow(0 10px 0 rgba(8, 0, 20, 0.35));
 }
 
-.digitMiddle {
-  animation:
-    pulse 1.5s ease-in-out infinite,
-    glitch 3s infinite 0.5s;
-  color: var(--text-color);
-  text-shadow:
-    0 0 20px var(--primary-color),
-    0 0 40px var(--primary-color),
-    0 0 80px var(--primary-color);
+.nfCode::before,
+.nfCode::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: transparent;
+  pointer-events: none;
 }
 
-@keyframes glitch {
+.nfCode::before {
+  text-shadow: -4px 0 var(--neon-pink);
+  animation: nfSlice 4.2s infinite;
+}
+
+.nfCode::after {
+  text-shadow: 4px 0 var(--neon-cyan);
+  animation: nfSlice 4.2s infinite reverse;
+}
+
+.nfMessage {
+  margin: 18px 0 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.15rem, 2.6vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow:
+    2px 0 var(--neon-pink),
+    -2px 0 var(--neon-cyan),
+    0 0 18px rgba(255, 42, 109, 0.45);
+}
+
+.nfHome {
+  margin-top: 34px;
+  padding: 0.95rem 1.7rem;
+  border: 1px solid var(--neon-cyan);
+  background: rgba(8, 0, 18, 0.82);
+  color: var(--neon-cyan);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(8, 253, 216, 0.7);
+  box-shadow:
+    0 0 16px rgba(8, 253, 216, 0.35),
+    inset 0 0 14px rgba(8, 253, 216, 0.12);
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    text-shadow 0.25s ease;
+}
+
+.nfHome:hover {
+  background: var(--neon-cyan);
+  color: #120018;
+  text-shadow: none;
+  box-shadow: 0 0 28px rgba(8, 253, 216, 0.7);
+}
+
+.nfHome:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+.nfVignette {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 42%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+.nfScan {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.18) 0px,
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.45;
+}
+
+.nfScan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  animation: nfSweep 7s linear infinite;
+}
+
+@keyframes nfDrive {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 72px;
+  }
+}
+
+@keyframes nfTwinkle {
   0%,
   100% {
-    transform: translate(0);
-    text-shadow:
-      2px 0 var(--glitch-magenta),
-      -2px 0 var(--glitch-cyan);
-  }
-  2% {
-    transform: translate(-3px, 2px);
-    text-shadow:
-      -3px 0 var(--glitch-magenta),
-      3px 0 var(--glitch-cyan);
-  }
-  4% {
-    transform: translate(3px, -2px);
-    text-shadow:
-      3px 0 var(--glitch-magenta),
-      -3px 0 var(--glitch-cyan);
-  }
-  6% {
-    transform: translate(0);
-    text-shadow:
-      2px 0 var(--glitch-magenta),
-      -2px 0 var(--glitch-cyan);
-  }
-  40% {
-    transform: translate(0);
-    text-shadow:
-      2px 0 var(--glitch-magenta),
-      -2px 0 var(--glitch-cyan);
-  }
-  42% {
-    transform: translate(-2px, 1px);
-    text-shadow:
-      -4px 0 var(--glitch-magenta),
-      4px 0 var(--glitch-cyan);
-  }
-  44% {
-    transform: translate(2px, -1px);
-    text-shadow:
-      2px 0 var(--glitch-magenta),
-      -2px 0 var(--glitch-cyan);
-  }
-  46% {
-    transform: translate(0);
-  }
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    transform: scale(1);
     opacity: 1;
   }
   50% {
-    transform: scale(1.1);
-    opacity: 0.8;
+    opacity: 0.45;
   }
 }
 
-.glitchText {
-  color: var(--secondary-color);
-  font-size: clamp(30px, 5vw, 50px);
-  font-weight: 400;
-  margin-top: var(--margin-default);
-  margin-bottom: var(--margin-default);
-  position: relative;
-  animation: glitchText 3s infinite;
-  text-shadow:
-    1px 0 var(--glitch-magenta),
-    -1px 0 var(--glitch-cyan);
-}
-
-@keyframes glitchText {
+@keyframes nfCaret {
   0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
   100% {
-    transform: translate(0);
-    text-shadow:
-      1px 0 var(--glitch-magenta),
-      -1px 0 var(--glitch-cyan);
-  }
-  10% {
-    transform: translate(-2px, 1px);
-    text-shadow:
-      -2px 0 var(--glitch-magenta),
-      2px 0 var(--glitch-cyan);
-  }
-  12% {
-    transform: translate(2px, -1px);
-    text-shadow:
-      2px 0 var(--glitch-magenta),
-      -2px 0 var(--glitch-cyan);
-  }
-  14% {
-    transform: translate(0);
-  }
-  60% {
-    transform: translate(0);
-    text-shadow:
-      1px 0 var(--glitch-magenta),
-      -1px 0 var(--glitch-cyan);
-  }
-  62% {
-    transform: translate(3px, -1px);
-    text-shadow:
-      -3px 0 var(--glitch-magenta),
-      3px 0 var(--glitch-cyan);
-  }
-  64% {
-    transform: translate(-1px, 2px);
-    text-shadow:
-      1px 0 var(--glitch-magenta),
-      -1px 0 var(--glitch-cyan);
-  }
-  66% {
-    transform: translate(0);
+    opacity: 0;
   }
 }
 
-.glitchLink {
-  color: var(--primary-color);
-  background-color: transparent;
-  border: 1px solid var(--primary-color);
-  border-radius: 4px;
-  padding: 1.25rem 1.75rem;
-  font-size: 14px;
-  line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-  margin-top: 40px;
-  display: inline-block;
-  position: relative;
-  animation: glitchLink 4s infinite;
-  text-shadow:
-    1px 0 var(--glitch-magenta),
-    -1px 0 var(--glitch-cyan);
-}
-
-.glitchLink:hover {
-  background-color: var(--hover-color-btn);
-}
-
-@keyframes glitchLink {
+@keyframes nfSlice {
   0%,
+  86%,
   100% {
-    transform: translate(0);
-    text-shadow:
-      1px 0 var(--glitch-magenta),
-      -1px 0 var(--glitch-cyan);
-  }
-  20% {
-    transform: translate(-2px, 1px);
-    text-shadow:
-      -2px 0 var(--glitch-magenta),
-      2px 0 var(--glitch-cyan);
-  }
-  22% {
-    transform: translate(2px, -1px);
-    text-shadow:
-      2px 0 var(--glitch-magenta),
-      -2px 0 var(--glitch-cyan);
-  }
-  24% {
+    clip-path: inset(0 0 100% 0);
     transform: translate(0);
   }
-  70% {
-    transform: translate(0);
-    text-shadow:
-      1px 0 var(--glitch-magenta),
-      -1px 0 var(--glitch-cyan);
+  88% {
+    clip-path: inset(12% 0 62% 0);
+    transform: translate(-6px, 1px);
   }
-  72% {
-    transform: translate(1px, -2px);
-    text-shadow:
-      -3px 0 var(--glitch-magenta),
-      3px 0 var(--glitch-cyan);
+  91% {
+    clip-path: inset(58% 0 18% 0);
+    transform: translate(6px, -1px);
   }
-  74% {
-    transform: translate(-1px, 1px);
-    text-shadow:
-      1px 0 var(--glitch-magenta),
-      -1px 0 var(--glitch-cyan);
+  94% {
+    clip-path: inset(34% 0 46% 0);
+    transform: translate(-3px, 0);
   }
-  76% {
-    transform: translate(0);
+}
+
+@keyframes nfSweep {
+  from {
+    top: -20%;
+  }
+  to {
+    top: 110%;
+  }
+}
+
+@media screen and (max-width: 770px) {
+  .nf {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .nfContent {
+    padding-top: 108px;
+  }
+
+  .nfKicker,
+  .nfMessage,
+  .nfHome {
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+  }
+
+  .nfSun {
+    width: min(300px, 86vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nfGrid,
+  .nfStars,
+  .nfStarsFar,
+  .nfCode::before,
+  .nfCode::after,
+  .nfKicker::after,
+  .nfScan::after {
+    animation: none;
   }
 }

@@ -1,34 +1,70 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./NavBar.module.css";
+
+const pages = [
+  { href: "/", label: "Accueil", icon: "fas fa-home" },
+  { href: "/about", label: "À propos", icon: "far fa-user" },
+  { href: "/skills", label: "Compétences", icon: "fas fa-cog" },
+  { href: "/project", label: "Projets", icon: "far fa-eye" },
+  { href: "/contact", label: "Contact", icon: "far fa-envelope" },
+];
+
+const socials = [
+  {
+    href: "https://www.linkedin.com/in/renaudfradin/",
+    label: "LinkedIn",
+    icon: "fab fa-linkedin-in",
+  },
+  {
+    href: "https://github.com/Renaudfradin",
+    label: "GitHub",
+    icon: "fab fa-github",
+  },
+];
 
 export default function NavBar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const urlLink = "https://www.linkedin.com/in/renaudfradin/";
-  const urlGit = "https://github.com/Renaudfradin";
-
   const closeMenu = () => setMenuOpen(false);
 
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+  useEffect(() => {
+    closeMenu();
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenu();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
-    <div className={styles.header}>
+    <div className={`${styles.header} ${menuOpen ? styles.headerOpen : ""}`}>
       <div className={styles.topBar}>
         <Link className={styles.nav1} href="/" onClick={closeMenu}>
-          <img
-            className={styles.nav3}
-            style={{ width: "100%" }}
-            src="/logo.svg"
-            alt="Logo"
-          />
+          <img className={styles.nav3} src="/logo.svg" alt="Renaud Fradin" />
         </Link>
         <button
           className={`${styles.burger} ${menuOpen ? styles.burgerOpen : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Menu"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={menuOpen}
         >
           <span></span>
           <span></span>
@@ -36,59 +72,39 @@ export default function NavBar() {
         </button>
       </div>
       <div className={`${styles.menu} ${menuOpen ? styles.menuOpen : ""}`}>
-        <Link
-          className={`${styles.nav} ${pathname === "/" ? styles.activeClass : ""}`}
-          href="/"
-          onClick={closeMenu}
-        >
-          <i className="fas fa-home"></i>
-        </Link>
-        <Link
-          className={`${styles.nav} ${pathname === "/about" ? styles.activeClass : ""}`}
-          href="/about"
-          onClick={closeMenu}
-        >
-          <i className="far fa-user"></i>
-        </Link>
-        <Link
-          className={`${styles.nav} ${pathname === "/skills" ? styles.activeClass : ""}`}
-          href="/skills"
-          onClick={closeMenu}
-        >
-          <i className="fas fa-cog"></i>
-        </Link>
-        <Link
-          className={`${styles.nav} ${pathname === "/project" ? styles.activeClass : ""}`}
-          href="/project"
-          onClick={closeMenu}
-        >
-          <i className="far fa-eye"></i>
-        </Link>
-        <Link
-          className={`${styles.nav} ${pathname === "/contact" ? styles.activeClass : ""}`}
-          href="/contact"
-          onClick={closeMenu}
-        >
-          <i className="far fa-envelope"></i>
-        </Link>
+        <p className={styles.menuKicker}>Navigation</p>
+        <nav className={styles.menuList} aria-label="Pages">
+          {pages.map((page, index) => (
+            <Link
+              key={page.href}
+              className={`${styles.nav} ${isActive(page.href) ? styles.activeClass : ""}`}
+              href={page.href}
+              onClick={closeMenu}
+              style={{ animationDelay: `${80 + index * 55}ms` }}
+              aria-current={isActive(page.href) ? "page" : undefined}
+            >
+              <span className={styles.index}>
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <i className={page.icon} aria-hidden="true"></i>
+              <span className={styles.label}>{page.label}</span>
+            </Link>
+          ))}
+        </nav>
       </div>
       <div className={`${styles.socials} ${menuOpen ? styles.menuOpen : ""}`}>
-        <a
-          className={styles.nav}
-          href={urlLink}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <i className="fab fa-linkedin-in"></i>
-        </a>
-        <a
-          className={styles.nav}
-          href={urlGit}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <i className="fab fa-github"></i>
-        </a>
+        {socials.map((social) => (
+          <a
+            key={social.href}
+            className={styles.nav}
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i className={social.icon} aria-hidden="true"></i>
+            <span className={styles.label}>{social.label}</span>
+          </a>
+        ))}
       </div>
     </div>
   );

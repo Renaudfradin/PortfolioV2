@@ -29,6 +29,49 @@ export interface Experience {
   start_date: string;
   end_date: string;
   type: string;
+  position?: number;
+}
+
+export interface HeadingBlock {
+  type: "heading";
+  content: string;
+  level?: string;
+}
+
+export interface ParagraphBlock {
+  type: "paragraph";
+  content: string;
+}
+
+export interface TextBlock {
+  type: "text";
+  content: string;
+}
+
+export interface ImageBlock {
+  type: "image";
+  url?: string;
+  alt?: string;
+}
+
+export interface FileBlock {
+  type: "file";
+  url?: string;
+  label?: string;
+}
+
+export type ContentBlock =
+  | HeadingBlock
+  | ParagraphBlock
+  | TextBlock
+  | ImageBlock
+  | FileBlock;
+
+export interface PageBlock {
+  id: number | string;
+  title: string;
+  slug: string;
+  content: ContentBlock[];
 }
 
 export type ApiMethod = "GET";
@@ -40,4 +83,5 @@ export interface CallApiOptions {
   timeout?: number;
   enableRetry?: boolean;
   enablePerformanceLog?: boolean;
+  cache?: RequestCache;
 }
